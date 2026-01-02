@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Profile</title>
+</head>
+<body>
+  <h1>Authentication Successful</h1>
+  <pre id="profile"></pre>
+
+  <script>
+    fetch('/user/me')
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('profile').textContent =
+          JSON.stringify(data, null, 2);
+      });
+  </script>
+</body>
+</html>
